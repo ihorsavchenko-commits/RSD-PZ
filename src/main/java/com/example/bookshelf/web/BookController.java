@@ -4,6 +4,7 @@ import com.example.bookshelf.service.BookService;
 import com.example.bookshelf.web.dto.BookCardDto;
 import com.example.bookshelf.web.dto.BookDetailDto;
 import com.example.bookshelf.web.dto.BookRequest;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -39,12 +40,12 @@ public class BookController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public BookDetailDto create(@RequestBody BookRequest request) {
+    public BookDetailDto create(@Valid @RequestBody BookRequest request) {
         return service.create(request);
     }
 
     @PutMapping("/{id}")
-    public BookDetailDto update(@PathVariable Long id, @RequestBody BookRequest request) {
+    public BookDetailDto update(@PathVariable Long id, @Valid @RequestBody BookRequest request) {
         return service.update(id, request);
     }
 

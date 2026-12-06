@@ -1,9 +1,8 @@
 package com.example.bookshelf.exception;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-
-@ResponseStatus(HttpStatus.NOT_FOUND)
+/**
+ * Книгу з таким id не знайдено. HTTP-статус формує GlobalExceptionHandler.
+ */
 public class BookNotFoundException extends RuntimeException {
 
     public BookNotFoundException(Long id) {

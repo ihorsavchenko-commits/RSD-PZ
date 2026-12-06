@@ -15,3 +15,30 @@ com.example.bookshelf
 ```
 
 Запуск: `mvn spring-boot:run` (Java 21). Приклади запитів — у `requests.md`.
+
+## Тести та обробка помилок (практичне 1.5)
+
+- `web/GlobalExceptionHandler` (`@RestControllerAdvice`): `BookNotFoundException` → 404, невалідний `@Valid`-запит → 400. Усі помилки повертають єдиний `ErrorResponse` (`status`, `error`, `message`, `details`, `timestamp`).
+- Валідація `BookRequest`: `title`, `author`, `genre` — не порожні; `price` — не null і додатний; `year` — додатний.
+- `service/BookServiceImplTest` — модульні тести сервісу (Mockito, репозиторій і маппер через `mock`).
+- `web/BookControllerTest` — `@WebMvcTest` + `MockMvc` + `jsonPath`.
+
+Запуск тестів (Java 21, Mockito не працює на новіших JDK):
+
+```
+mvn test
+```
+
+### Звіт про покриття
+
+| Сценарій | Покрито | Тест |
+|---|---|---|
+| findAll → 200, масив | так | `BookControllerTest.list_returns200WithArray` |
+| findById існуючий → 200, деталі | так | unit + `getById_returns200WithDetails` |
+| findById неіснуючий → 404 з тілом | так | unit + `getById_returns404WithErrorBody` |
+| create → 201 | так | `create_returns201` |
+| create невалідний → 400 з переліком | так | `create_invalidBody_returns400WithDetails` |
+| update → 200 / 404 | так | `update_returns200`, `update_missingBook_returns404` |
+| delete → 204 / 404 | так | `delete_returns204`, `delete_missingBook_returns404` |
+
+Не покрито: тест `InMemoryBookRepository` (він простий, а сервіс тестується з мокованим репозиторієм), тест `BookSeeder` (запускається як `ApplicationRunner`, поза `@WebMvcTest`), повторне видалення вже видаленого id в інтеграційному режимі (покрито лише через мок сервісу).
