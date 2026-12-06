@@ -58,6 +58,21 @@ curl -i "http://localhost:8080/api/books/page?author=herbert"
 
 У PowerShell використовуйте `curl.exe` і беріть URL у лапки.
 
+## 5b. Повнотекстовий пошук за словом (кілька слів) → 200
+
+```bash
+curl -i "http://localhost:8080/api/books/search?q=dune"
+curl -i "http://localhost:8080/api/books/search?q=frank%20herbert"
+# частина слова не знаходить (на відміну від LIKE): «dun» → []
+curl -i "http://localhost:8080/api/books/search?q=dun"
+```
+
+## 5c. Фільтр за автором (ignore case) → 200
+
+```bash
+curl -i "http://localhost:8080/api/books/page?author=herbert&page=0&size=10"
+```
+
 ## 6. Видалити (DELETE) → 204 / 404
 
 ```bash

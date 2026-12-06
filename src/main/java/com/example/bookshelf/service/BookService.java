@@ -17,6 +17,9 @@ public interface BookService {
      */
     PageDto<BookCardDto> findPage(String author, Pageable pageable);
 
+    /** Повнотекстовий пошук за словами; порожній запит дає порожній список. */
+    List<BookCardDto> search(String query);
+
     /**
      * @throws com.example.bookshelf.exception.BookNotFoundException якщо книги немає
      */

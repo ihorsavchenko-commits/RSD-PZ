@@ -29,4 +29,7 @@ public interface BookRepository {
 
     /** Сторінка книг, автор яких містить рядок (без урахування регістру). */
     Page<Book> findByAuthorContaining(String author, Pageable pageable);
+
+    /** Книги, що містять усі слова запиту, відсортовані за релевантністю. */
+    List<Book> searchFullText(String query);
 }

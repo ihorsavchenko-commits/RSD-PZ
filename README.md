@@ -63,3 +63,19 @@ mvn test
 | delete → 204 / 404 | так | `delete_returns204`, `delete_missingBook_returns404` |
 
 Не покрито: тест `InMemoryBookRepository` (він простий, а сервіс тестується з мокованим репозиторієм), тест `BookSeeder` (запускається як `ApplicationRunner`, поза `@WebMvcTest`), повторне видалення вже видаленого id в інтеграційному режимі (покрито лише через мок сервісу).
+
+## Пошук, фільтр і тести репозиторію (практичне 2.5)
+
+- **Пагінація і сортування**: `GET /api/books/page?page=&size=&sort=поле,asc|desc` повертає `PageDto` поверх `Page<Book>`.
+- **Повнотекстовий пошук**: `GET /api/books/search?q=...`. Міграція `changes/003-fts-search.yaml` додає стовпець `search_vector` (`tsvector`), GIN-індекс і тригер `BEFORE INSERT OR UPDATE`, що перераховує вектор з `title`, `author`, `genre`. Пошук йде нативним запитом: `search_vector @@ plainto_tsquery('simple', :q)`, сортування за `ts_rank`. Мовна конфігурація `simple`, бо вбудованої для української немає. Стовпець не мапиться в `@Entity`, тож `ddl-auto: validate` його не вимагає.
+- **Фільтр за полем**: `author` у `/page`, похідний метод `findByAuthorContainingIgnoreCase`.
+- **Тести репозиторію** (`repository/BookRepositoryDataJpaTest`): `@DataJpaTest` + `@AutoConfigureTestDatabase(replace = NONE)` + Testcontainers з `postgres:16-alpine`. Тести автономні: кожен готує свої дані з унікальними словами і перевіряє лише їх. Перевіряються пошук за словом (не підрядком), кілька слів, порядок за релевантністю, фільтр без урахування регістру, розмір сторінки і метадані.
+
+Запуск (потрібен запущений Docker Desktop):
+
+```
+docker compose up -d
+mvn test
+```
+
+Примітка: пошук у `InMemoryBookRepository` (профіль `inmemory`) спрощений: слово має збігатися повністю, без ранжування.

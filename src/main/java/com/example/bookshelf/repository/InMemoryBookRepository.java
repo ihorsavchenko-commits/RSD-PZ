@@ -8,10 +8,14 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -64,6 +68,36 @@ public class InMemoryBookRepository implements BookRepository {
                         && b.getAuthor().toLowerCase(Locale.ROOT).contains(needle))
                 .toList();
         return toPage(new ArrayList<>(matches), pageable);
+    }
+
+    /**
+     * Спрощена імітація FTS: книга підходить, якщо кожне слово запиту є окремим словом
+     * у title/author/genre (не підрядком). Без ранжування, порядок за id.
+     */
+    @Override
+    public List<Book> searchFullText(String query) {
+        List<String> words = Arrays.stream(query.toLowerCase(Locale.ROOT).split("\\s+"))
+                .filter(w -> !w.isBlank())
+                .toList();
+        return storage.values().stream()
+                .sorted(Comparator.comparing(Book::getId))
+                .filter(b -> {
+                    Set<String> tokens = tokenize(b.getTitle(), b.getAuthor(), b.getGenre());
+                    return !words.isEmpty() && tokens.containsAll(words);
+                })
+                .toList();
+    }
+
+    private static Set<String> tokenize(String... parts) {
+        Set<String> tokens = new HashSet<>();
+        for (String part : parts) {
+            if (part != null) {
+                Arrays.stream(part.toLowerCase(Locale.ROOT).split("\\W+"))
+                        .filter(t -> !t.isBlank())
+                        .forEach(tokens::add);
+            }
+        }
+        return tokens;
     }
 
     private static Page<Book> toPage(List<Book> all, Pageable pageable) {

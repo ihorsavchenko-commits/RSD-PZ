@@ -47,6 +47,16 @@ public class BookController {
         return service.findPage(author, pageable);
     }
 
+    /**
+     * Повнотекстовий пошук: /api/books/search?q=dune messiah. Знаходить за словом (не підрядком),
+     * кілька слів звужують результат, порядок за релевантністю. Оголошено раніше за /{id}:
+     * сталий сегмент перед змінним.
+     */
+    @GetMapping("/search")
+    public List<BookCardDto> search(@RequestParam(required = false) String q) {
+        return service.search(q);
+    }
+
     @GetMapping("/{id}")
     public BookDetailDto get(@PathVariable Long id) {
         return service.findById(id);

@@ -56,4 +56,9 @@ public class JpaBookRepositoryAdapter implements BookRepository {
     public Page<Book> findByAuthorContaining(String author, Pageable pageable) {
         return jpa.findByAuthorContainingIgnoreCase(author, pageable);
     }
+
+    @Override
+    public List<Book> searchFullText(String query) {
+        return jpa.searchFullText(query);
+    }
 }

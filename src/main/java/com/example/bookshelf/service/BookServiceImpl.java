@@ -50,6 +50,16 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    public List<BookCardDto> search(String query) {
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
+        return repository.searchFullText(query.trim()).stream()
+                .map(mapper::toCard)
+                .toList();
+    }
+
+    @Override
     public BookDetailDto findById(Long id) {
         return repository.findById(id)
                 .map(mapper::toDetail)
