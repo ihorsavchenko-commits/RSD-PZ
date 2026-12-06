@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: bookshelf
+
+  # PostgreSQL піднімається через docker-compose.yml. Значення можна перевизначити змінними оточення.
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/bookshelf}
+    username: ${SPRING_DATASOURCE_USERNAME:bookshelf}
+    password: ${SPRING_DATASOURCE_PASSWORD:bookshelf}
+    driver-class-name: org.postgresql.Driver
+
+  # Схему і стартові дані створює Liquibase.
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      # validate: Hibernate лише перевіряє, що таблиці збігаються з сутностями, але не змінює їх.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+
+server:
+  port: 8080

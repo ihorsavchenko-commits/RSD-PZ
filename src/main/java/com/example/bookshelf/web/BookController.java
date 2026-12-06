@@ -4,8 +4,11 @@ import com.example.bookshelf.service.BookService;
 import com.example.bookshelf.web.dto.BookCardDto;
 import com.example.bookshelf.web.dto.BookDetailDto;
 import com.example.bookshelf.web.dto.BookRequest;
+import com.example.bookshelf.web.dto.PageDto;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +34,17 @@ public class BookController {
     @GetMapping
     public List<BookCardDto> list() {
         return service.findAll();
+    }
+
+    /**
+     * Пагінований перелік: /api/books/page?page=0&size=10&sort=price,asc&author=Herbert
+     * Параметри page/size/sort збирає Spring у Pageable. author — необов'язковий фільтр.
+     */
+    @GetMapping("/page")
+    public PageDto<BookCardDto> page(
+            @RequestParam(required = false) String author,
+            Pageable pageable) {
+        return service.findPage(author, pageable);
     }
 
     @GetMapping("/{id}")

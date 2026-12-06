@@ -1,0 +1,24 @@
+# PostgreSQL для застосунку bookshelf.
+# Запуск:   docker compose up -d
+# Зупинка:  docker compose down            (дані лишаються у томі)
+# Скинути:  docker compose down -v         (видалити том разом із даними)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bookshelf-postgres
+    environment:
+      POSTGRES_DB: bookshelf
+      POSTGRES_USER: bookshelf
+      POSTGRES_PASSWORD: bookshelf
+    ports:
+      - "5432:5432"
+    volumes:
+      - bookshelf-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bookshelf -d bookshelf"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  bookshelf-pgdata:

@@ -7,6 +7,9 @@ import com.example.bookshelf.service.mapper.BookMapper;
 import com.example.bookshelf.web.dto.BookCardDto;
 import com.example.bookshelf.web.dto.BookDetailDto;
 import com.example.bookshelf.web.dto.BookRequest;
+import com.example.bookshelf.web.dto.PageDto;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -27,6 +30,23 @@ public class BookServiceImpl implements BookService {
         return repository.findAll().stream()
                 .map(mapper::toCard)
                 .toList();
+    }
+
+    @Override
+    public PageDto<BookCardDto> findPage(String author, Pageable pageable) {
+        Page<Book> page = (author == null || author.isBlank())
+                ? repository.findAll(pageable)
+                : repository.findByAuthorContaining(author.trim(), pageable);
+        List<BookCardDto> content = page.getContent().stream()
+                .map(mapper::toCard)
+                .toList();
+        return new PageDto<>(
+                content,
+                page.getNumber(),
+                page.getSize(),
+                page.getTotalElements(),
+                page.getTotalPages()
+        );
     }
 
     @Override

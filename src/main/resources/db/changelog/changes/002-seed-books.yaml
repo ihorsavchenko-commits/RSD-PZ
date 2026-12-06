@@ -1,0 +1,210 @@
+# Зміна 002 — стартові дані: 20 книг (щоб пагінація мала кілька сторінок).
+# id задано явно, тому після вставок зсуваємо лічильник IDENTITY, інакше наступний POST
+# отримає id, що вже зайнятий.
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-books
+      author: bookshelf
+      changes:
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: title, value: "Clean Code"}
+              - column: {name: author, value: "Robert C. Martin"}
+              - column: {name: price, valueNumeric: 39.90}
+              - column: {name: year, valueNumeric: 2008}
+              - column: {name: genre, value: "Programming"}
+              - column: {name: cover_url, value: "https://example.com/covers/clean-code.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: title, value: "Dune"}
+              - column: {name: author, value: "Frank Herbert"}
+              - column: {name: price, valueNumeric: 15.50}
+              - column: {name: year, valueNumeric: 1965}
+              - column: {name: genre, value: "Sci-Fi"}
+              - column: {name: cover_url, value: "https://example.com/covers/dune.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: title, value: "Sapiens"}
+              - column: {name: author, value: "Yuval Noah Harari"}
+              - column: {name: price, valueNumeric: 22.00}
+              - column: {name: year, valueNumeric: 2011}
+              - column: {name: genre, value: "History"}
+              - column: {name: cover_url, value: "https://example.com/covers/sapiens.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: title, value: "The Hobbit"}
+              - column: {name: author, value: "J. R. R. Tolkien"}
+              - column: {name: price, valueNumeric: 12.75}
+              - column: {name: year, valueNumeric: 1937}
+              - column: {name: genre, value: "Fantasy"}
+              - column: {name: cover_url, value: "https://example.com/covers/hobbit.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: title, value: "Atomic Habits"}
+              - column: {name: author, value: "James Clear"}
+              - column: {name: price, valueNumeric: 18.30}
+              - column: {name: year, valueNumeric: 2018}
+              - column: {name: genre, value: "Self-help"}
+              - column: {name: cover_url, value: "https://example.com/covers/atomic-habits.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: title, value: "1984"}
+              - column: {name: author, value: "George Orwell"}
+              - column: {name: price, valueNumeric: 14.90}
+              - column: {name: year, valueNumeric: 1949}
+              - column: {name: genre, value: "Dystopia"}
+              - column: {name: cover_url, value: "https://example.com/covers/1984.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: title, value: "To Kill a Mockingbird"}
+              - column: {name: author, value: "Harper Lee"}
+              - column: {name: price, valueNumeric: 13.20}
+              - column: {name: year, valueNumeric: 1960}
+              - column: {name: genre, value: "Classic"}
+              - column: {name: cover_url, value: "https://example.com/covers/mockingbird.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: title, value: "The Pragmatic Programmer"}
+              - column: {name: author, value: "Andrew Hunt"}
+              - column: {name: price, valueNumeric: 45.00}
+              - column: {name: year, valueNumeric: 1999}
+              - column: {name: genre, value: "Programming"}
+              - column: {name: cover_url, value: "https://example.com/covers/pragmatic.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: title, value: "Foundation"}
+              - column: {name: author, value: "Isaac Asimov"}
+              - column: {name: price, valueNumeric: 16.40}
+              - column: {name: year, valueNumeric: 1951}
+              - column: {name: genre, value: "Sci-Fi"}
+              - column: {name: cover_url, value: "https://example.com/covers/foundation.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: title, value: "Dune Messiah"}
+              - column: {name: author, value: "Frank Herbert"}
+              - column: {name: price, valueNumeric: 15.90}
+              - column: {name: year, valueNumeric: 1969}
+              - column: {name: genre, value: "Sci-Fi"}
+              - column: {name: cover_url, value: "https://example.com/covers/dune-messiah.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: title, value: "The Lord of the Rings"}
+              - column: {name: author, value: "J. R. R. Tolkien"}
+              - column: {name: price, valueNumeric: 34.00}
+              - column: {name: year, valueNumeric: 1954}
+              - column: {name: genre, value: "Fantasy"}
+              - column: {name: cover_url, value: "https://example.com/covers/lotr.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: title, value: "Thinking, Fast and Slow"}
+              - column: {name: author, value: "Daniel Kahneman"}
+              - column: {name: price, valueNumeric: 21.50}
+              - column: {name: year, valueNumeric: 2011}
+              - column: {name: genre, value: "Psychology"}
+              - column: {name: cover_url, value: "https://example.com/covers/fast-slow.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: title, value: "Refactoring"}
+              - column: {name: author, value: "Martin Fowler"}
+              - column: {name: price, valueNumeric: 48.00}
+              - column: {name: year, valueNumeric: 1999}
+              - column: {name: genre, value: "Programming"}
+              - column: {name: cover_url, value: "https://example.com/covers/refactoring.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: title, value: "Homo Deus"}
+              - column: {name: author, value: "Yuval Noah Harari"}
+              - column: {name: price, valueNumeric: 24.00}
+              - column: {name: year, valueNumeric: 2015}
+              - column: {name: genre, value: "History"}
+              - column: {name: cover_url, value: "https://example.com/covers/homo-deus.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: title, value: "Meditations"}
+              - column: {name: author, value: "Marcus Aurelius"}
+              - column: {name: price, valueNumeric: 11.00}
+              - column: {name: year, valueNumeric: 180}
+              - column: {name: genre, value: "Philosophy"}
+              - column: {name: cover_url, value: "https://example.com/covers/meditations.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: title, value: "Brave New World"}
+              - column: {name: author, value: "Aldous Huxley"}
+              - column: {name: price, valueNumeric: 14.50}
+              - column: {name: year, valueNumeric: 1932}
+              - column: {name: genre, value: "Dystopia"}
+              - column: {name: cover_url, value: "https://example.com/covers/brave-new-world.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: title, value: "The Alchemist"}
+              - column: {name: author, value: "Paulo Coelho"}
+              - column: {name: price, valueNumeric: 12.30}
+              - column: {name: year, valueNumeric: 1988}
+              - column: {name: genre, value: "Fiction"}
+              - column: {name: cover_url, value: "https://example.com/covers/alchemist.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: title, value: "Educated"}
+              - column: {name: author, value: "Tara Westover"}
+              - column: {name: price, valueNumeric: 19.80}
+              - column: {name: year, valueNumeric: 2018}
+              - column: {name: genre, value: "Memoir"}
+              - column: {name: cover_url, value: "https://example.com/covers/educated.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: title, value: "The Martian"}
+              - column: {name: author, value: "Andy Weir"}
+              - column: {name: price, valueNumeric: 17.60}
+              - column: {name: year, valueNumeric: 2011}
+              - column: {name: genre, value: "Sci-Fi"}
+              - column: {name: cover_url, value: "https://example.com/covers/martian.jpg"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: title, value: "Gone Girl"}
+              - column: {name: author, value: "Gillian Flynn"}
+              - column: {name: price, valueNumeric: 13.90}
+              - column: {name: year, valueNumeric: 2012}
+              - column: {name: genre, value: "Thriller"}
+              - column: {name: cover_url, value: "https://example.com/covers/gone-girl.jpg"}
+        - sql:
+            sql: ALTER TABLE books ALTER COLUMN id RESTART WITH 21

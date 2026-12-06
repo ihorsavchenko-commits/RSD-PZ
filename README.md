@@ -16,6 +16,27 @@ com.example.bookshelf
 
 Запуск: `mvn spring-boot:run` (Java 21). Приклади запитів — у `requests.md`.
 
+## PostgreSQL, Liquibase і пагінація (практичне 2.3)
+
+Сховище — PostgreSQL у Docker. Схему і стартові дані (20 книг) створює Liquibase
+(`src/main/resources/db/changelog`), Hibernate лише перевіряє схему (`ddl-auto: validate`).
+
+Запуск:
+
+```
+docker compose up -d     # Docker Desktop має бути запущений
+mvn spring-boot:run
+```
+
+Пагінований перелік: `GET /api/books/page?page=0&size=10&sort=price,asc&author=herbert`.
+Відповідь містить `content`, `page`, `size`, `totalElements`, `totalPages`.
+
+Шари: `BookController` / `BookService` працюють з інтерфейсом `BookRepository`. Реалізація
+`JpaBookRepositoryAdapter` (@Primary) делегує до `BookJpaRepository`, тож заміна сховища не
+торкнулася сервісу і контролера (DIP). `InMemoryBookRepository` лишився і активний у профілі `inmemory`.
+
+Тести (`mvn test`) піднімають PostgreSQL через Testcontainers, тому Docker має бути запущений.
+
 ## Тести та обробка помилок (практичне 1.5)
 
 - `web/GlobalExceptionHandler` (`@RestControllerAdvice`): `BookNotFoundException` → 404, невалідний `@Valid`-запит → 400. Усі помилки повертають єдиний `ErrorResponse` (`status`, `error`, `message`, `details`, `timestamp`).

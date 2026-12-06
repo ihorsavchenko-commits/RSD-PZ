@@ -5,6 +5,7 @@ import com.example.bookshelf.service.BookService;
 import com.example.bookshelf.web.dto.BookCardDto;
 import com.example.bookshelf.web.dto.BookDetailDto;
 import com.example.bookshelf.web.dto.BookRequest;
+import com.example.bookshelf.web.dto.PageDto;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -51,6 +52,19 @@ class BookControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].title").value("Dune"))
                 .andExpect(jsonPath("$.length()").value(1));
+    }
+
+    @Test
+    void page_returns200WithPageMetadata() throws Exception {
+        given(service.findPage(any(), any())).willReturn(new PageDto<>(
+                List.of(new BookCardDto(1L, "Dune", "Frank Herbert", 1965, "Sci-Fi")),
+                0, 10, 25L, 3));
+
+        mockMvc.perform(get("/api/books/page").param("page", "0").param("size", "10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[0].title").value("Dune"))
+                .andExpect(jsonPath("$.totalElements").value(25))
+                .andExpect(jsonPath("$.totalPages").value(3));
     }
 
     @Test

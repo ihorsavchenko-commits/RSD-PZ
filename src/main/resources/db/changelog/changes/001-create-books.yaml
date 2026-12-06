@@ -1,0 +1,45 @@
+# Зміна 001 — таблиця книг. Імена й типи колонок мають збігатися з @Entity Book,
+# інакше ddl-auto=validate не дасть застосунку стартувати.
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-books
+      author: bookshelf
+      changes:
+        - createTable:
+            tableName: books
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: numeric(19, 2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: year
+                  type: integer
+                  constraints:
+                    nullable: false
+              - column:
+                  name: genre
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: cover_url
+                  type: varchar(255)

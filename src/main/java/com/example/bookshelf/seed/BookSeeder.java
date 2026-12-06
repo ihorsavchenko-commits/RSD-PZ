@@ -4,6 +4,7 @@ import com.example.bookshelf.domain.Book;
 import com.example.bookshelf.repository.BookRepository;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
@@ -13,7 +14,12 @@ import java.util.List;
  * Наповнює сховище стартовими книгами при запуску, щоб перелік не був порожнім.
  * Дані додаються в коді, а не через curl.
  */
+/**
+ * Активний лише у профілі "inmemory". У PostgreSQL стартові дані вставляє Liquibase
+ * (changeSet 002), тож цей засів не повинен дублювати їх при кожному запуску.
+ */
 @Component
+@Profile("inmemory")
 public class BookSeeder implements ApplicationRunner {
 
     private final BookRepository repository;

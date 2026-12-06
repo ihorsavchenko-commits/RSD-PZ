@@ -2,6 +2,7 @@ package com.example.bookshelf.web;
 
 import com.example.bookshelf.exception.BookNotFoundException;
 import com.example.bookshelf.web.dto.ErrorResponse;
+import org.springframework.data.mapping.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -28,6 +29,13 @@ public class GlobalExceptionHandler {
                 .map(GlobalExceptionHandler::describe)
                 .toList();
         return build(HttpStatus.BAD_REQUEST, "Некоректні дані запиту", details);
+    }
+
+    /** Невідоме поле в параметрі sort (напр. sort=foo,asc) — це помилка клієнта, а не сервера. */
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ResponseEntity<ErrorResponse> handleUnknownSortField(PropertyReferenceException ex) {
+        return build(HttpStatus.BAD_REQUEST,
+                "Невідоме поле для сортування: " + ex.getPropertyName(), List.of());
     }
 
     private static String describe(FieldError error) {

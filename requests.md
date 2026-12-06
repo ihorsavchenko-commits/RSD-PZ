@@ -1,6 +1,7 @@
 # requests.md — CRUD для сутності Book
 
-Застосунок стартує на `http://localhost:8080` і при запуску засіває 5 книг (id 1–5).
+Застосунок стартує на `http://localhost:8080`. Потрібен запущений PostgreSQL (`docker compose up -d`).
+Liquibase при старті створює таблицю `books` і додає 20 стартових книг (id 1–20).
 Запуск під Java 21:
 
 ```bash
@@ -46,6 +47,16 @@ curl -i -X PUT http://localhost:8080/api/books/999 \
   -H "Content-Type: application/json" \
   -d '{ "title": "X", "author": "Y", "price": 1.00, "year": 2000, "genre": "Test", "coverUrl": "" }'
 ```
+
+## 5a. Пагінований перелік (page=0 і page=1) → 200
+
+```bash
+curl -i "http://localhost:8080/api/books/page?page=0&size=10&sort=price,asc"
+curl -i "http://localhost:8080/api/books/page?page=1&size=10&sort=price,asc"
+curl -i "http://localhost:8080/api/books/page?author=herbert"
+```
+
+У PowerShell використовуйте `curl.exe` і беріть URL у лапки.
 
 ## 6. Видалити (DELETE) → 204 / 404
 

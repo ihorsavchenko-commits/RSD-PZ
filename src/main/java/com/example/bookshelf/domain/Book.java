@@ -1,19 +1,42 @@
 package com.example.bookshelf.domain;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
 import java.math.BigDecimal;
 
 /**
- * Доменна модель книги. Без Spring-анотацій.
+ * Книга. Тепер JPA-сутність (таблиця books), але поля й гетери/сетери не змінилися,
+ * тому сервіс і контролер не потребують правок.
  */
+@Entity
+@Table(name = "books")
 public class Book {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String title;
+
     private String author;
+
     private BigDecimal price;
+
     private int year;
+
     private String genre;
+
+    @Column(name = "cover_url")
     private String coverUrl;
+
+    /** Потрібен JPA; у коді застосунку не використовується. */
+    protected Book() {
+    }
 
     public Book(Long id, String title, String author, BigDecimal price,
                 int year, String genre, String coverUrl) {
