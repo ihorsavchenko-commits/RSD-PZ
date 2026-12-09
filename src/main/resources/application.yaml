@@ -13,6 +13,11 @@ spring:
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
 
+  # MongoDB для коментарів (2.6): піднімається через docker-compose.yml.
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/bookshelf}
+
   jpa:
     hibernate:
       # validate: Hibernate лише перевіряє, що таблиці збігаються з сутностями, але не змінює їх.

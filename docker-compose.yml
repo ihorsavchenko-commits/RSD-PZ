@@ -20,5 +20,14 @@ services:
       timeout: 3s
       retries: 10
 
+  mongo:
+    image: mongo:7
+    container_name: bookshelf-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - bookshelf-mongodata:/data/db
+
 volumes:
   bookshelf-pgdata:
+  bookshelf-mongodata:
