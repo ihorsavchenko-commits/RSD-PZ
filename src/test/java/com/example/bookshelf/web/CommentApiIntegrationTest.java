@@ -1,10 +1,13 @@
 package com.example.bookshelf.web;
 
 import com.example.bookshelf.AbstractIntegrationTest;
+import com.example.bookshelf.domain.Book;
+import com.example.bookshelf.repository.BookJpaRepository;
 import com.example.bookshelf.repository.CommentRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import java.math.BigDecimal;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
@@ -42,8 +45,8 @@ class CommentApiIntegrationTest extends AbstractIntegrationTest {
         registry.add("spring.data.mongodb.uri", MONGO::getReplicaSetUrl);
     }
 
-    /** Книга з id=1 є у стартових даних Liquibase (002-seed-books). */
-    private static final long EXISTING_BOOK_ID = 1L;
+    /** Книга створюється в @BeforeEach, тож тест не залежить від стартових даних. */
+    private long existingBookId;
     private static final long MISSING_BOOK_ID = 999_999L;
 
     @Autowired
@@ -52,18 +55,23 @@ class CommentApiIntegrationTest extends AbstractIntegrationTest {
     @Autowired
     private CommentRepository commentRepository;
 
+    @Autowired
+    private BookJpaRepository bookJpa;
+
     @BeforeEach
-    void cleanCollection() {
+    void setUp() {
         commentRepository.deleteAll();
+        existingBookId = bookJpa.save(new Book(null, "Тестова книга", "Автор",
+                new BigDecimal("100.00"), 2000, "Test", null)).getId();
     }
 
     @Test
     void addAndList_returnsNewestFirst() throws Exception {
-        addComment(EXISTING_BOOK_ID, "Ann", "first");
+        addComment(existingBookId, "Ann", "first");
         Thread.sleep(5); // Mongo зберігає мілісекунди: без паузи порядок може бути невизначеним
-        addComment(EXISTING_BOOK_ID, "Bob", "second");
+        addComment(existingBookId, "Bob", "second");
 
-        mockMvc.perform(get("/api/books/" + EXISTING_BOOK_ID + "/comments"))
+        mockMvc.perform(get("/api/books/" + existingBookId + "/comments"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(2))
                 .andExpect(jsonPath("$[0].text").value("second"))
@@ -82,7 +90,7 @@ class CommentApiIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void add_blankText_returns400() throws Exception {
-        mockMvc.perform(post("/api/books/" + EXISTING_BOOK_ID + "/comments")
+        mockMvc.perform(post("/api/books/" + existingBookId + "/comments")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"author\":\"Ann\",\"text\":\"\"}"))
                 .andExpect(status().isBadRequest())
@@ -91,7 +99,7 @@ class CommentApiIntegrationTest extends AbstractIntegrationTest {
 
     @Test
     void delete_existingComment_returns204_thenMissing_returns404() throws Exception {
-        String id = addComment(EXISTING_BOOK_ID, "Ann", "to delete");
+        String id = addComment(existingBookId, "Ann", "to delete");
 
         mockMvc.perform(delete("/api/comments/" + id))
                 .andExpect(status().isNoContent());
